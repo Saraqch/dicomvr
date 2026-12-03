@@ -1,0 +1,41 @@
+# ---- Unity ----
+/unity/[Ll]ibrary/
+/unity/[Tt]emp/
+/unity/[Oo]bj/
+/unity/[Bb]uild/
+/unity/[Bb]uilds/
+/unity/[Ll]ogs/
+/unity/[Uu]ser[Ss]ettings/
+/unity/[Mm]emoryCaptures/
+/unity/[Rr]ecordings/
+/unity/*.csproj
+/unity/*.sln
+/unity/*.slnx
+/unity/.vs/
+/unity/.idea/
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-build.properties
+
+# ---- .NET ----
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+.idea/
+/.nuget/
+coverage*/
+
+# ---- Medical data: never commit patient studies ----
+*.dcm
+*.DCM
+/data/
+/samples/
+/out/
+
+# ---- OS ----
+Thumbs.db
+.DS_Store

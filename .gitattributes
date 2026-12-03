@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.cs        text diff=csharp
+*.sln       text eol=crlf
+*.csproj    text
+*.asmdef    text
+*.json      text
+*.md        text
+*.unity     text merge=unityyamlmerge
+*.prefab    text merge=unityyamlmerge
+*.asset     text merge=unityyamlmerge
+*.meta      text
+*.png       binary
+*.jpg       binary
+*.dcm       binary
