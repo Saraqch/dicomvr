@@ -19,6 +19,9 @@ Bases matemáticas (Iteración 0): https://saraqch.github.io/visor-dicom-vr/
 
 El tablero de planificación (Kanban con carriles por sprint, Definición de Listo y de Hecho) está en
 [FigJam](https://www.figma.com/board/rej0dRsxr9mGxVK76zbC9h).
+Los mockups de la aplicación de escritorio (cargar estudio, vista multiplanar, volumen 3D,
+segmentación y planificación de trayectoria) están en
+[Figma](https://www.figma.com/design/adx99RgsAp0AlHZYfFd7Nf).
 
 Detalle en [docs/sprints/sprint-1.md](docs/sprints/sprint-1.md).
 
