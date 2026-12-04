@@ -9,6 +9,8 @@
 
 ### 1.1 Trazabilidad Épica → Requerimiento → Historia
 
+**Épica E1:** desarrollar el módulo de gestión de estudios DICOM, que construya el tensor 3D en unidades Hounsfield ubicado en milímetros del paciente, para trabajar con medidas reales y sin datos personales.
+
 ```
 E1 Gestión de estudios DICOM  (OE1)
 ├── RF-01 Cargar una serie DICOM desde una carpeta y ordenar los cortes ── HU-01
