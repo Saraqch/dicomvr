@@ -45,10 +45,10 @@ junto con dos alternativas.
    Unity (`.asmdef`) tiene su gemelo `.csproj` con las mismas referencias:
 
 ```
-DicomVR.Domain        (sin dependencias)
-DicomVR.Application   -> Domain
-DicomVR.Dicom         -> Domain, Application          (adaptador de archivos DICOM)
-DicomVR.Unity         -> Domain, Application, Dicom, UnityEngine  (adaptadores del motor)
+DicomVR.Core.Domain       (sin dependencias)
+DicomVR.Core.Application  -> Domain
+DicomVR.Core.Dicom        -> Domain, Application          (adaptador de archivos DICOM)
+DicomVR.Unity             -> Domain, Application, Dicom, UnityEngine  (adaptadores del motor)
 ```
 
 Si alguien usa `UnityEngine` en el dominio o el dominio llama al lector DICOM,
