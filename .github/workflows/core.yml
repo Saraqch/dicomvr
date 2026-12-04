@@ -1,0 +1,40 @@
+name: core
+
+# Fast feedback on every push: builds the engine-independent core and runs its NUnit tests
+# with plain .NET (no Unity license needed).
+on:
+  push:
+    branches: [main, develop, "feature/**", "claude/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore
+        run: dotnet restore DicomVR.slnx
+      - name: Build (warnings as errors, C# 9 like Unity)
+        run: dotnet build DicomVR.slnx --no-restore -c Release
+      - name: Test
+        run: dotnet test DicomVR.slnx --no-build -c Release --logger "trx;LogFileName=core.trx" --results-directory TestResults
+      - name: Load-time smoke test on a synthetic 512x512x300 study (RNF-03)
+        run: |
+          dotnet dotnet/DicomVR.Cli/bin/Release/net10.0/dicomvr.dll phantom out/phantom 512 300
+          dotnet dotnet/DicomVR.Cli/bin/Release/net10.0/dicomvr.dll inspect out/phantom
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-test-results
+          path: TestResults
