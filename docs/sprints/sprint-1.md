@@ -68,7 +68,7 @@ Límites de WIP: Listo 4, En progreso 2 (una por integrante), En revisión 2.
 | Lector y escritor DICOM Part 10 | `Runtime/Dicom/` | - |
 | Textura 3D R16 para el ray casting del Sprint 3 | `Assets/DicomVR/Runtime/Rendering/` | 3.7 |
 | Visor de cortes axiales con lectura vóxel → mm → HU | `Assets/DicomVR/Runtime/Presentation/` | 3.10 |
-| CLI: fantoma sintético e inspección | `dotnet/DicomVR.Cli/` | - |
+| CLI: fantoma sintético, inspección y corte en PNG | `dotnet/DicomVR.Cli/` | - |
 
 ### Métricas
 
@@ -88,8 +88,9 @@ Demostración:
 
 1. `dotnet test DicomVR.slnx`: todas las pruebas en verde.
 2. `dicomvr phantom data/fantoma-torax` y `dicomvr inspect data/fantoma-torax`: tensor, tamaño del vóxel, rango HU y seudónimo.
-3. Unity, Play: cargar la carpeta, recorrer los cortes, cambiar entre pulmón, tejido blando y hueso, y pasar el ratón por el tumor del fantoma para leer su posición en milímetros y su HU.
-4. Una carpeta con una imagen comprimida: el sistema la omite y lo informa.
+3. `dicomvr snapshot data/fantoma-torax out/corte.png medio pulmon` (y `tejido`, `hueso`): el mismo corte con los tres presets de ventana, sin abrir Unity.
+4. Unity, Play: cargar la carpeta, recorrer los cortes, cambiar entre pulmón, tejido blando y hueso, y pasar el ratón por el tumor del fantoma para leer su posición en milímetros y su HU.
+5. Una carpeta con una imagen comprimida: el sistema la omite y lo informa.
 
 Cambios al Product Backlog acordados:
 
@@ -114,9 +115,12 @@ Cambios al Product Backlog acordados:
 
 ## 7. Plan de los siguientes sprints
 
-| Sprint | Fechas | Épica | Historias |
-|---|---|---|---|
-| 2 | 14 - 20 dic | E2 Visualización 2D (MPR) | HU-03, HU-04 |
-| 3 | 4 - 10 ene | E3 Renderizado volumétrico | HU-05, HU-06, HU-14 |
-| 4 | 11 - 17 ene | E4 Realidad virtual | HU-07, HU-08, HU-15 |
-| 5 | 18 - 24 ene | E5 Planificación quirúrgica | HU-09, HU-10, HU-11, HU-13 |
+El semestre termina el 25 de diciembre de 2026, así que no se planifica nada en enero.
+
+| Sprint | Fechas | Épicas | Historias | Puntos |
+|---|---|---|---|---|
+| 2 | 14 - 19 dic | E2 Visualización multiplanar, E3 Renderizado volumétrico, E4 Segmentación, E6 Verificación | HU-03, HU-04, HU-05, HU-06, HU-21, HU-09, HU-10 | 34 |
+| 3 | 20 - 24 dic | E5 Realidad virtual, E6 Verificación y exportación, E3, E4 | Must: HU-07, HU-08, HU-11, HU-13. Should: HU-12, HU-14, HU-15, HU-16. Could: HU-19, HU-20 | 58 |
+
+Release v0.2.0 el 19 de diciembre y release 1.0 el 24 de diciembre; el 23 es el último día de
+desarrollo. Se prioriza Must; lo que no se termine queda en el backlog con su estado.
