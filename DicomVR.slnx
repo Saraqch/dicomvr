@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/dotnet/">
+    <Project Path="dotnet/DicomVR.Cli/DicomVR.Cli.csproj" />
     <Project Path="dotnet/DicomVR.Core.Application/DicomVR.Core.Application.csproj" />
     <Project Path="dotnet/DicomVR.Core.Dicom/DicomVR.Core.Dicom.csproj" />
     <Project Path="dotnet/DicomVR.Core.Domain/DicomVR.Core.Domain.csproj" />
