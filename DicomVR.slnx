@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/dotnet/">
+    <Project Path="dotnet/DicomVR.Core.Application/DicomVR.Core.Application.csproj" />
+    <Project Path="dotnet/DicomVR.Core.Dicom/DicomVR.Core.Dicom.csproj" />
+    <Project Path="dotnet/DicomVR.Core.Domain/DicomVR.Core.Domain.csproj" />
+    <Project Path="dotnet/DicomVR.Core.Tests/DicomVR.Core.Tests.csproj" />
+  </Folder>
+</Solution>

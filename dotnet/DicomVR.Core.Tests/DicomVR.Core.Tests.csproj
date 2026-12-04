@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the same NUnit 3 tests that Unity's Test Runner runs (Tests/Editor). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(CorePackageRoot)Tests/Editor/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- NUnit 3.x on purpose: Unity Test Framework ships NUnit 3. -->
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DicomVR.Core.Domain/DicomVR.Core.Domain.csproj" />
+    <ProjectReference Include="../DicomVR.Core.Application/DicomVR.Core.Application.csproj" />
+    <ProjectReference Include="../DicomVR.Core.Dicom/DicomVR.Core.Dicom.csproj" />
+  </ItemGroup>
+</Project>
