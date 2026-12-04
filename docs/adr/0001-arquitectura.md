@@ -63,9 +63,9 @@ la compilación falla en ambos lados.
    Un backend con API REST y PostgreSQL solo agrega superficie de ataque y
    trabajo sin cubrir una necesidad del alcance actual. Si se necesita
    compartir planes entre equipos, se agrega como adaptador de un puerto
-   `IPlanRepository` sin tocar el dominio. El estudio procesado (HU-12) se
-   guarda como archivo binario anonimizado y el inicio de sesión (HU-18) queda
-   como Won't.
+   `IPlanRepository` sin tocar el dominio. Guardar el estudio procesado (HU-12),
+   listar estudios y planes (HU-16) e iniciar sesión (HU-18) quedan como
+   Won't (v1.0); el plan se exporta en JSON (HU-13), como pide la propuesta.
 8. **Frontend y backend dentro de la misma aplicación.** El "frontend" es la
    capa Unity (`unity/Assets/DicomVR/`: paneles, vistas y controles VR) y el
    "backend" es el núcleo C# puro. Se comunican por llamadas en proceso a los

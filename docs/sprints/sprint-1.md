@@ -96,6 +96,7 @@ Cambios al Product Backlog acordados:
 
 - La persistencia en base de datos (antes E6, HU-12, HU-16, HU-18) pasa a **Could**: la versión 1.0 guarda los planes en JSON (RF-15). Ver ADR-0001.
 - Se agrega T-07 "soporte de DICOM comprimido" como **Could**.
+- Sin base de datos, guardar el estudio procesado (HU-12) y listar estudios y planes (HU-16) pasan a **Won't (v1.0)**; el plan se sigue exportando en JSON (HU-13), como pide la propuesta. También salen el actor Administrador y el caso de uso CU-08.
 
 ## 5. Sprint Retrospective
 
@@ -120,7 +121,7 @@ El semestre termina el 25 de diciembre de 2026, así que no se planifica nada en
 | Sprint | Fechas | Épicas | Historias | Puntos |
 |---|---|---|---|---|
 | 2 | 14 - 19 dic | E2 Visualización multiplanar, E3 Renderizado volumétrico, E4 Segmentación, E6 Verificación | HU-03, HU-04, HU-05, HU-06, HU-21, HU-09, HU-10 | 34 |
-| 3 | 20 - 24 dic | E5 Realidad virtual, E6 Verificación y exportación, E3, E4 | Must: HU-07, HU-08, HU-11, HU-13. Should: HU-12, HU-14, HU-15, HU-16. Could: HU-19, HU-20 | 58 |
+| 3 | 20 - 24 dic | E5 Realidad virtual, E6 Verificación y exportación, E3, E4 | Must: HU-07, HU-08, HU-11, HU-13. Should: HU-14, HU-15. Could: HU-19, HU-20 | 50 |
 
 Release v0.2.0 el 19 de diciembre y release 1.0 el 24 de diciembre; el 23 es el último día de
 desarrollo. Se prioriza Must; lo que no se termine queda en el backlog con su estado.
