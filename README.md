@@ -96,17 +96,17 @@ Para convertirlas: `gdcmconv --raw entrada.dcm salida.dcm`.
 
 ## Flujo de trabajo (Scrumban)
 
-- Ramas: `main` (entregas), `develop` (integración), `feature/HU-xx-descripcion`.
+- Ramas: `main` (entregas), `dev` (desarrollo e integración).
 - Commits en inglés con [Conventional Commits](https://www.conventionalcommits.org/):
   `feat(dicom): ...`, `test(domain): ...`, `docs: ...`.
-- Cada historia entra a `develop` con un pull request revisado por el otro integrante y la CI en verde.
+- Cada historia entra a `dev` con un pull request revisado por el otro integrante y la CI en verde.
 
 ## CI/CD
 
 | Workflow | Cuándo | Qué hace |
 |---|---|---|
 | `core` | cada push y PR | compila el núcleo como C# 9, ejecuta las pruebas NUnit y mide la carga de un estudio de 512×512×300 |
-| `unity` | PR, `main`, `develop`, tags `v*` | Unity Test Runner (EditMode) y build de Windows con GameCI; requiere los secrets `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD` |
+| `unity` | PR, `main`, `dev`, tags `v*` | Unity Test Runner (EditMode) y build de Windows con GameCI; requiere los secrets `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD` |
 
 Los builds de Unity corren en contenedores Docker de GitHub Actions, así no ocupan espacio en las
 computadoras del equipo.

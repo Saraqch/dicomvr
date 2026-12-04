@@ -108,7 +108,7 @@ Cambios al Product Backlog acordados:
 
 ## 6. Release v0.1.0 (14 de diciembre de 2026)
 
-- Merge de `develop` a `main` y etiqueta `v0.1.0`.
+- Merge de `dev` a `main` y etiqueta `v0.1.0`.
 - La CI publica el build de Windows como artefacto cuando la licencia está configurada.
 - Entregables: código fuente, este registro del sprint y el documento del proyecto.
 
