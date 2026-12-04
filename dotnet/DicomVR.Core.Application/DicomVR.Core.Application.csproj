@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Twin of unity/Packages/com.umss.dicomvr.core/Runtime/Application/DicomVR.Core.Application.asmdef -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(CorePackageRoot)Runtime/Application/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DicomVR.Core.Domain/DicomVR.Core.Domain.csproj" />
+  </ItemGroup>
+</Project>

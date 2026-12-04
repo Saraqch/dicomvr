@@ -1,0 +1,11 @@
+<Project>
+  <!-- Mirror Unity's compiler constraints so code that builds here also builds in Unity 6. -->
+  <PropertyGroup>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CorePackageRoot>$(MSBuildThisFileDirectory)../unity/Packages/com.umss.dicomvr.core/</CorePackageRoot>
+  </PropertyGroup>
+</Project>
