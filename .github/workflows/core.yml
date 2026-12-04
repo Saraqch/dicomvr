@@ -4,7 +4,7 @@ name: core
 # with plain .NET (no Unity license needed).
 on:
   push:
-    branches: [main, develop, "feature/**", "claude/**"]
+    branches: [main, dev]
   pull_request:
 
 permissions:

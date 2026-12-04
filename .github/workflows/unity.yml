@@ -6,7 +6,7 @@ name: unity
 # (Unity Personal: https://game.ci/docs/github/activation). Without them the jobs are skipped.
 on:
   push:
-    branches: [main, develop]
+    branches: [main, dev]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
