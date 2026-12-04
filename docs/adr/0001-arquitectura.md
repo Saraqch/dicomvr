@@ -31,17 +31,21 @@ junto con dos alternativas.
    son C# puro (`noEngineReferences: true`, .NET Standard 2.1, C# 9). Unity, el
    sistema de archivos y el formato DICOM son adaptadores que implementan
    puertos (interfaces) definidos por la aplicación.
-2. **Slices verticales dentro de la aplicación.** Cada historia o grupo de
+2. **Pipeline de etapas en el núcleo.** El flujo de datos es una tubería y
+   filtros (Buschmann et al., 1996): lectura DICOM → tensor HU → cortes →
+   renderizado → segmentación → verificación de trayectorias → exportación
+   JSON. Cada etapa recibe el resultado de la anterior y se prueba sola.
+3. **Slices verticales dentro de la aplicación.** Cada historia o grupo de
    historias es una carpeta `Features/<Caso>` con su comando, su manejador y su
    resultado (`LoadSeries`, más adelante `Mpr`, `VolumeRendering`,
    `Measurement`, `TrajectoryPlanning`). Lo compartido vive en el dominio.
-3. **Monorepo.** Un solo repositorio con el proyecto Unity, los proyectos .NET
+4. **Monorepo.** Un solo repositorio con el proyecto Unity, los proyectos .NET
    de pruebas, la documentación y la CI.
-4. **Fuente única de código.** El núcleo es un paquete UPM embebido
+5. **Fuente única de código.** El núcleo es un paquete UPM embebido
    (`unity/Packages/com.umss.dicomvr.core`). Los `.csproj` de `dotnet/` enlazan
    esos mismos archivos `.cs`, de modo que el código se compila dos veces (Unity
    y .NET) sin copiarse.
-5. **Reglas de dependencia verificadas por el compilador.** Cada ensamblado
+6. **Reglas de dependencia verificadas por el compilador.** Cada ensamblado
    Unity (`.asmdef`) tiene su gemelo `.csproj` con las mismas referencias:
 
 ```
@@ -54,12 +58,18 @@ DicomVR.Unity             -> Domain, Application, Dicom, UnityEngine  (adaptador
 Si alguien usa `UnityEngine` en el dominio o el dominio llama al lector DICOM,
 la compilación falla en ambos lados.
 
-6. **Sin base de datos en la versión 1.0.** El sistema es de escritorio y
+7. **Sin base de datos en la versión 1.0.** El sistema es de escritorio y
    monousuario; los planes quirúrgicos se guardan y exportan en JSON (RF-15).
    Un backend con API REST y PostgreSQL solo agrega superficie de ataque y
    trabajo sin cubrir una necesidad del alcance actual. Si se necesita
    compartir planes entre equipos, se agrega como adaptador de un puerto
-   `IPlanRepository` sin tocar el dominio.
+   `IPlanRepository` sin tocar el dominio. El estudio procesado (HU-12) se
+   guarda como archivo binario anonimizado y el inicio de sesión (HU-18) queda
+   como Won't.
+8. **Frontend y backend dentro de la misma aplicación.** El "frontend" es la
+   capa Unity (`unity/Assets/DicomVR/`: paneles, vistas y controles VR) y el
+   "backend" es el núcleo C# puro. Se comunican por llamadas en proceso a los
+   casos de uso, no por red.
 
 ## Estructura
 
