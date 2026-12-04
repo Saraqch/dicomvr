@@ -14,16 +14,29 @@ Bases matemáticas (Iteración 0): https://saraqch.github.io/visor-dicom-vr/
 |---|---|---|
 | Sprint 0 (30 nov - 6 dic 2026) | Planificación y preparación de la infraestructura | Hecho: repositorio, núcleo con pruebas, CI/CD |
 | Sprint 1 (7 - 13 dic 2026) | E1 Gestión de estudios DICOM | Hecho: carga de series, tensor en HU, vóxel → mm, metadatos anónimos |
-| Sprint 2 | E2 Visualización 2D (MPR) | Planificado |
-| Sprint 3 | E3 Renderizado volumétrico 3D | Planificado |
-| Sprint 4 | E4 Interacción en realidad virtual | Planificado |
-| Sprint 5 | E5 Planificación y verificación quirúrgica | Planificado |
+| Sprint 2 (14 - 19 dic 2026) | E2 Visualización multiplanar, E3 Renderizado volumétrico, segmentación (HU-21), medir y trazar (HU-09, HU-10) | Planificado, release v0.2.0 el 19 dic |
+| Sprint 3 (20 - 24 dic 2026) | E5 Realidad virtual, alerta de colisión (HU-11), exportación JSON (HU-13); alineación E4 como Could | Planificado, release 1.0 el 24 dic |
+
+El tablero de planificación (Kanban con carriles por sprint, Definición de Listo y de Hecho) está en
+[FigJam](https://www.figma.com/board/rej0dRsxr9mGxVK76zbC9h).
 
 Detalle en [docs/sprints/sprint-1.md](docs/sprints/sprint-1.md).
 
 ## Arquitectura
 
-Hexagonal ligera (puertos y adaptadores) con slices verticales, en un monorepo.
+Hexagonal ligera (puertos y adaptadores) en un monorepo. El núcleo es un pipeline de etapas
+(lectura DICOM → tensor HU → cortes → renderizado → segmentación → verificación de trayectorias →
+exportación JSON) y cada etapa vive en su carpeta `Features/<Caso>` (slice vertical).
+
+Es una aplicación de escritorio: no hay servidor ni base de datos.
+
+| Parte del monorepo | Papel | Carpeta |
+|---|---|---|
+| Frontend | Interfaz de escritorio y VR en Unity: paneles, vistas de cortes, volumen 3D, controles OpenXR | `unity/Assets/DicomVR/` |
+| Backend (núcleo) | Lógica en C# puro: dominio matemático, casos de uso y lector DICOM, sin Unity | `unity/Packages/com.umss.dicomvr.core/` |
+| Herramientas | Proyectos .NET gemelos para pruebas rápidas y CLI | `dotnet/` |
+| Persistencia | Archivos JSON del plan quirúrgico en una carpeta local (Sprint 3) | sin base de datos |
+
 El núcleo es C# puro y se prueba sin abrir Unity. Decisión completa en
 [docs/adr/0001-arquitectura.md](docs/adr/0001-arquitectura.md).
 
@@ -68,6 +81,9 @@ dotnet run --project dotnet/DicomVR.Cli -- phantom data/fantoma-torax 256 120
 
 # 3. Inspeccionar cualquier carpeta DICOM desde la consola
 dotnet run --project dotnet/DicomVR.Cli -- inspect data/fantoma-torax
+
+# 4. Guardar un corte axial en PNG con un preset de ventana (pulmon, tejido o hueso)
+dotnet run --project dotnet/DicomVR.Cli -- snapshot data/fantoma-torax out/corte.png medio pulmon
 ```
 
 Para Unity: en Unity Hub, **Add project from disk** y elegir la carpeta `unity/`.
