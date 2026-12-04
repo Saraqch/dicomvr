@@ -1,0 +1,11 @@
+{
+  "name": "DicomVR.Core.Dicom",
+  "rootNamespace": "DicomVR.Core.Dicom",
+  "references": ["DicomVR.Core.Domain", "DicomVR.Core.Application"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "autoReferenced": true,
+  "noEngineReferences": true
+}
