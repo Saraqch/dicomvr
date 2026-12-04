@@ -1,9 +1,9 @@
 # Sprint 1: Gestión de estudios DICOM (Épica E1)
 
-- **Fechas:** lunes 30 de noviembre al domingo 6 de diciembre de 2026 (una semana)
+- **Fechas:** lunes 7 al domingo 13 de diciembre de 2026 (una semana)
 - **Equipo:** Sara Quispe Choque (Product Owner, núcleo matemático), Kevin Paniagua (facilitador del flujo, carga DICOM y Unity)
 - **Objetivo del sprint:** que el sistema cargue una serie DICOM de tomografía, la convierta en un tensor 3D en unidades Hounsfield ubicado en milímetros del paciente y muestre sus metadatos sin datos personales.
-- **Release:** v0.1.0, 7 de diciembre de 2026
+- **Release:** v0.1.0, 14 de diciembre de 2026
 
 ## 1. Sprint Planning
 
@@ -49,13 +49,13 @@ Límites de WIP: Listo 4, En progreso 2 (una por integrante), En revisión 2.
 
 | Día | Trabajo |
 |---|---|
-| Lun 30 nov | Planificación (1 h). T-02 repositorio y estructura. T-03 proyectos gemelos .NET/Unity. Prueba roja de HU-02. |
-| Mar 1 dic | HU-02 en verde: `Vector3d`, `Matrix4x4d` (inversa por Gauss-Jordan), `VolumeGeometry`. Lector DICOM Part 10 (Kevin). |
-| Mié 2 dic | HU-01: caso de uso `LoadSeries` (orden por normal, espaciado, validaciones). Tensor HU y ventaneo. |
-| Jue 3 dic | HU-17: seudónimo SHA-256, lista blanca de etiquetas, pruebas con archivos corruptos. Adaptadores Unity. CI. |
-| Vie 4 dic | T-05 fantoma, CLI `inspect`, prueba de rendimiento RNF-03. Revisión cruzada de PRs. |
-| Sáb 5 dic | Abrir el proyecto en Unity 6.3, commitear `.meta`, demo en Play. Configurar licencia en GitHub. |
-| Dom 6 dic | Sprint Review y Retrospectiva. |
+| Lun 7 dic | Planificación (1 h). T-02 repositorio y estructura. T-03 proyectos gemelos .NET/Unity. Prueba roja de HU-02. |
+| Mar 8 dic | HU-02 en verde: `Vector3d`, `Matrix4x4d` (inversa por Gauss-Jordan), `VolumeGeometry`. Lector DICOM Part 10 (Kevin). |
+| Mié 9 dic | HU-01: caso de uso `LoadSeries` (orden por normal, espaciado, validaciones). Tensor HU y ventaneo. |
+| Jue 10 dic | HU-17: seudónimo SHA-256, lista blanca de etiquetas, pruebas con archivos corruptos. Adaptadores Unity. CI. |
+| Vie 11 dic | T-05 fantoma, CLI `inspect`, prueba de rendimiento RNF-03. Revisión cruzada de PRs. |
+| Sáb 12 dic | Abrir el proyecto en Unity 6.3, commitear `.meta`, demo en Play. Configurar licencia en GitHub. |
+| Dom 13 dic | Sprint Review y Retrospectiva. |
 
 ## 3. Incremento (lo que se entrega)
 
@@ -81,7 +81,7 @@ Límites de WIP: Listo 4, En progreso 2 (una por integrante), En revisión 2.
 | Verificación con un CT real (`CT_small.dcm` de pydicom) | Rango HU -896 .. 1167, igual al calculado con pydicom |
 | Throughput | 8 tarjetas terminadas |
 
-## 4. Sprint Review (6 de diciembre)
+## 4. Sprint Review (13 de diciembre)
 
 > Borrador preparado antes de la reunión: confirmar o corregir con lo que pase en la revisión.
 
@@ -99,7 +99,7 @@ Cambios al Product Backlog acordados:
 
 ## 5. Sprint Retrospective
 
-> Borrador con observaciones del sprint: completar en la retrospectiva del 6 de diciembre.
+> Borrador con observaciones del sprint: completar en la retrospectiva del 13 de diciembre.
 
 | Qué funcionó | Qué no funcionó | Qué cambiamos en el Sprint 2 |
 |---|---|---|
@@ -107,7 +107,7 @@ Cambios al Product Backlog acordados:
 | El fantoma sintético evitó depender de estudios reales | Las fechas de la Iteración 1 en el documento no coincidían con el trabajo real | Actualizar el documento al cerrar cada sprint, no al final |
 | Los límites de WIP evitaron empezar historias sin terminar | La licencia de Unity para la CI no estaba lista | Configurar los secrets al inicio del Sprint 2 |
 
-## 6. Release v0.1.0 (7 de diciembre de 2026)
+## 6. Release v0.1.0 (14 de diciembre de 2026)
 
 - Merge de `develop` a `main` y etiqueta `v0.1.0`.
 - La CI publica el build de Windows como artefacto cuando la licencia está configurada.
@@ -117,7 +117,7 @@ Cambios al Product Backlog acordados:
 
 | Sprint | Fechas | Épica | Historias |
 |---|---|---|---|
-| 2 | 7 - 13 dic | E2 Visualización 2D (MPR) | HU-03, HU-04 |
-| 3 | 14 - 20 dic | E3 Renderizado volumétrico | HU-05, HU-06, HU-14 |
-| 4 | 4 - 10 ene | E4 Realidad virtual | HU-07, HU-08, HU-15 |
-| 5 | 11 - 17 ene | E5 Planificación quirúrgica | HU-09, HU-10, HU-11, HU-13 |
+| 2 | 14 - 20 dic | E2 Visualización 2D (MPR) | HU-03, HU-04 |
+| 3 | 4 - 10 ene | E3 Renderizado volumétrico | HU-05, HU-06, HU-14 |
+| 4 | 11 - 17 ene | E4 Realidad virtual | HU-07, HU-08, HU-15 |
+| 5 | 18 - 24 ene | E5 Planificación quirúrgica | HU-09, HU-10, HU-11, HU-13 |
