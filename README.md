@@ -12,6 +12,7 @@ Bases matemáticas (Iteración 0): https://saraqch.github.io/visor-dicom-vr/
 
 | Sprint | Épica | Estado |
 |---|---|---|
+| Sprint 0 (30 nov - 6 dic 2026) | Planificación y preparación de la infraestructura | Hecho: repositorio, núcleo con pruebas, CI/CD |
 | Sprint 1 (7 - 13 dic 2026) | E1 Gestión de estudios DICOM | Hecho: carga de series, tensor en HU, vóxel → mm, metadatos anónimos |
 | Sprint 2 | E2 Visualización 2D (MPR) | Planificado |
 | Sprint 3 | E3 Renderizado volumétrico 3D | Planificado |

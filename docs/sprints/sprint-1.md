@@ -20,15 +20,14 @@ E1 Gestión de estudios DICOM  (OE1)
 
 | ID | Elemento | Tipo | Puntos | Responsable | Estado |
 |---|---|---|---|---|---|
-| T-02 | Repositorio, ramas y convenciones de commits | Tarea | 1 | Sara | Hecho |
-| T-03 | Núcleo matemático en C# puro con proyecto de pruebas (TDD) | Tarea | 2 | Sara | Hecho |
 | HU-02 | Posición de cada vóxel en milímetros (matriz 4×4 e inversa) | Historia | 3 | Sara | Hecho |
 | HU-01 | Cargar una serie DICOM desde una carpeta y ordenar los cortes | Historia | 5 | Kevin | Hecho |
 | HU-17 | Metadatos del estudio sin datos personales | Historia | 2 | Kevin | Hecho |
 | T-01 | Proyecto Unity 6.3 con el paquete del núcleo y visor de cortes de prueba | Tarea | 3 | Kevin | Hecho (validar al abrir en Unity) |
 | T-05 | Estudio de prueba: fantoma sintético de tórax | Tarea | 2 | Kevin | Hecho |
-| T-06 | CI/CD en GitHub Actions (dotnet y GameCI) | Tarea | 2 | Sara | Hecho (falta configurar la licencia de Unity) |
-| | **Total** | | **20** | | |
+| | **Total** | | **15** | | |
+
+Las tareas de infraestructura (T-02 repositorio y convenciones de commits, T-03 núcleo en C# puro con proyecto de pruebas y T-06 CI/CD en GitHub Actions) se hicieron en el Sprint 0 de planificación y preparación de la infraestructura (30 de noviembre al 6 de diciembre) y no cuentan en este sprint.
 
 ### 1.3 Criterios de aceptación
 
@@ -49,10 +48,10 @@ Límites de WIP: Listo 4, En progreso 2 (una por integrante), En revisión 2.
 
 | Día | Trabajo |
 |---|---|
-| Lun 7 dic | Planificación (1 h). T-02 repositorio y estructura. T-03 proyectos gemelos .NET/Unity. Prueba roja de HU-02. |
+| Lun 7 dic | Planificación (1 h). Prueba roja de HU-02 sobre el núcleo preparado en el Sprint 0. |
 | Mar 8 dic | HU-02 en verde: `Vector3d`, `Matrix4x4d` (inversa por Gauss-Jordan), `VolumeGeometry`. Lector DICOM Part 10 (Kevin). |
 | Mié 9 dic | HU-01: caso de uso `LoadSeries` (orden por normal, espaciado, validaciones). Tensor HU y ventaneo. |
-| Jue 10 dic | HU-17: seudónimo SHA-256, lista blanca de etiquetas, pruebas con archivos corruptos. Adaptadores Unity. CI. |
+| Jue 10 dic | HU-17: seudónimo SHA-256, lista blanca de etiquetas, pruebas con archivos corruptos. Adaptadores Unity. |
 | Vie 11 dic | T-05 fantoma, CLI `inspect`, prueba de rendimiento RNF-03. Revisión cruzada de PRs. |
 | Sáb 12 dic | Abrir el proyecto en Unity 6.3, commitear `.meta`, demo en Play. Configurar licencia en GitHub. |
 | Dom 13 dic | Sprint Review y Retrospectiva. |
@@ -79,7 +78,7 @@ Límites de WIP: Listo 4, En progreso 2 (una por integrante), En revisión 2.
 | Carga de un estudio de 512×512×300 (RNF-03, objetivo < 20 s) | 0,7 s en la computadora de desarrollo |
 | Error de la conversión vóxel → mm (RNF-04, objetivo < 0,01 mm) | < 1e-9 mm en las pruebas |
 | Verificación con un CT real (`CT_small.dcm` de pydicom) | Rango HU -896 .. 1167, igual al calculado con pydicom |
-| Throughput | 8 tarjetas terminadas |
+| Throughput | 5 tarjetas terminadas |
 
 ## 4. Sprint Review (13 de diciembre)
 
