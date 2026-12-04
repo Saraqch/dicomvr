@@ -1,0 +1,111 @@
+# DicomVR
+
+Visualizador médico de tomografías (DICOM) con realidad virtual para la planificación quirúrgica.
+Proyecto integrador de **Graficación por Computadora** (UMSS, Ingeniería Informática), Grupo 3:
+Sara Quispe Choque y Kevin Paniagua.
+
+[![core](https://github.com/Saraqch/dicomvr/actions/workflows/core.yml/badge.svg)](https://github.com/Saraqch/dicomvr/actions/workflows/core.yml)
+
+Bases matemáticas (Iteración 0): https://saraqch.github.io/visor-dicom-vr/
+
+## Estado
+
+| Sprint | Épica | Estado |
+|---|---|---|
+| Sprint 1 (30 nov - 6 dic 2026) | E1 Gestión de estudios DICOM | Hecho: carga de series, tensor en HU, vóxel → mm, metadatos anónimos |
+| Sprint 2 | E2 Visualización 2D (MPR) | Planificado |
+| Sprint 3 | E3 Renderizado volumétrico 3D | Planificado |
+| Sprint 4 | E4 Interacción en realidad virtual | Planificado |
+| Sprint 5 | E5 Planificación y verificación quirúrgica | Planificado |
+
+Detalle en [docs/sprints/sprint-1.md](docs/sprints/sprint-1.md).
+
+## Arquitectura
+
+Hexagonal ligera (puertos y adaptadores) con slices verticales, en un monorepo.
+El núcleo es C# puro y se prueba sin abrir Unity. Decisión completa en
+[docs/adr/0001-arquitectura.md](docs/adr/0001-arquitectura.md).
+
+```
+dicomvr/
+├── unity/                                  proyecto Unity 6.3 LTS
+│   ├── Packages/com.umss.dicomvr.core/     núcleo sin Unity (paquete UPM embebido)
+│   │   ├── Runtime/Domain/                 vectores, matrices 4x4, geometría vóxel-mm, tensor HU, ventaneo
+│   │   ├── Runtime/Application/            puertos y casos de uso (Features/LoadSeries, ...)
+│   │   ├── Runtime/Dicom/                  adaptador: lector y escritor DICOM Part 10, carpeta
+│   │   └── Tests/Editor/                   pruebas NUnit (se ejecutan en Unity y con dotnet)
+│   └── Assets/DicomVR/                     adaptadores Unity: textura 3D, imagen de corte, demo
+├── dotnet/                                 proyectos .NET gemelos, pruebas y CLI
+├── docs/                                   ADR, sprints y especificaciones BDD
+└── .github/workflows/                      CI/CD (dotnet + GameCI)
+```
+
+```
+DicomVR.Core.Domain       ← sin dependencias
+DicomVR.Core.Application  ← Domain
+DicomVR.Core.Dicom        ← Domain, Application
+DicomVR.Unity             ← Domain, Application, Dicom, UnityEngine
+```
+
+## Requisitos
+
+- Unity Hub con **Unity 6.3 LTS** (módulo Windows Build Support).
+- **.NET SDK 10** para las pruebas rápidas y la CLI.
+- Git.
+
+## Cómo empezar
+
+```powershell
+git clone https://github.com/Saraqch/dicomvr.git
+cd dicomvr
+
+# 1. Pruebas del núcleo (segundos, sin Unity)
+dotnet test DicomVR.slnx
+
+# 2. Generar un estudio sintético de prueba (sin datos de pacientes)
+dotnet run --project dotnet/DicomVR.Cli -- phantom data/fantoma-torax 256 120
+
+# 3. Inspeccionar cualquier carpeta DICOM desde la consola
+dotnet run --project dotnet/DicomVR.Cli -- inspect data/fantoma-torax
+```
+
+Para Unity: en Unity Hub, **Add project from disk** y elegir la carpeta `unity/`.
+La primera vez Unity genera `Library/` y los archivos `.meta`; los `.meta` y los cambios en
+`Packages/manifest.json` y `ProjectSettings/` se deben commitear.
+Al pulsar Play aparece el panel de carga: elegir la carpeta `data/fantoma-torax`, cargar,
+cambiar de corte y pasar el ratón sobre la imagen para ver vóxel → milímetros → HU.
+
+Las pruebas del núcleo también se ven en Unity en **Window > General > Test Runner > EditMode**.
+
+## Formatos soportados
+
+Series de CT sin comprimir en *Explicit VR Little Endian* o *Implicit VR Little Endian*, píxeles de
+16 bits en escala de grises. Las imágenes comprimidas (JPEG, JPEG 2000, RLE) se omiten con un aviso.
+Para convertirlas: `gdcmconv --raw entrada.dcm salida.dcm`.
+
+## Seguridad y privacidad
+
+- El lector DICOM solo extrae una lista blanca de atributos técnicos; el nombre, el identificador
+  y la fecha de nacimiento del paciente nunca se leen a memoria. El estudio se identifica con un
+  seudónimo SHA-256 (`EST-XXXXXXXXXX`).
+- Los archivos se tratan como entrada no confiable: límites de tamaño, verificación de límites en
+  cada lectura y pruebas con archivos corruptos.
+- `*.dcm`, `data/` y `out/` están en `.gitignore`: **nunca** se suben estudios de pacientes.
+- La CI usa permisos mínimos y los secretos de Unity solo como *secrets* del repositorio.
+
+## Flujo de trabajo (Scrumban)
+
+- Ramas: `main` (entregas), `develop` (integración), `feature/HU-xx-descripcion`.
+- Commits en inglés con [Conventional Commits](https://www.conventionalcommits.org/):
+  `feat(dicom): ...`, `test(domain): ...`, `docs: ...`.
+- Cada historia entra a `develop` con un pull request revisado por el otro integrante y la CI en verde.
+
+## CI/CD
+
+| Workflow | Cuándo | Qué hace |
+|---|---|---|
+| `core` | cada push y PR | compila el núcleo como C# 9, ejecuta las pruebas NUnit y mide la carga de un estudio de 512×512×300 |
+| `unity` | PR, `main`, `develop`, tags `v*` | Unity Test Runner (EditMode) y build de Windows con GameCI; requiere los secrets `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD` |
+
+Los builds de Unity corren en contenedores Docker de GitHub Actions, así no ocupan espacio en las
+computadoras del equipo.
