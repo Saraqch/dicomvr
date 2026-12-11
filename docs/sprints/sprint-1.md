@@ -1,9 +1,9 @@
 # Sprint 1: Gestión de estudios DICOM (Épica E1)
 
-- **Fechas:** lunes 7 al domingo 13 de diciembre de 2026 (una semana)
+- **Fechas:** miércoles 2 al lunes 7 de diciembre de 2026 (cuatro días hábiles)
 - **Equipo:** Sara Quispe Choque (Product Owner, núcleo matemático), Kevin Paniagua (facilitador del flujo, carga DICOM y Unity)
 - **Objetivo del sprint:** que el sistema cargue una serie DICOM de tomografía, la convierta en un tensor 3D en unidades Hounsfield ubicado en milímetros del paciente y muestre sus metadatos sin datos personales.
-- **Release:** v0.1.0, 14 de diciembre de 2026
+- **Release:** v0.1.0, 7 de diciembre de 2026
 
 ## 1. Sprint Planning
 
@@ -29,7 +29,7 @@ E1 Gestión de estudios DICOM  (OE1)
 | T-05 | Estudio de prueba: fantoma sintético de tórax | Tarea | 2 | Kevin | Hecho |
 | | **Total** | | **15** | | |
 
-Las tareas de infraestructura (T-02 repositorio y convenciones de commits, T-03 núcleo en C# puro con proyecto de pruebas y T-06 CI/CD en GitHub Actions) se hicieron en el Sprint 0 de planificación y preparación de la infraestructura (30 de noviembre al 6 de diciembre) y no cuentan en este sprint.
+Las tareas de infraestructura (T-02 repositorio y convenciones de commits, T-03 núcleo en C# puro con proyecto de pruebas y T-06 CI/CD en GitHub Actions) se hicieron en el Sprint 0 de planificación y preparación de la infraestructura (30 de noviembre al 1 de diciembre) y no cuentan en este sprint.
 
 ### 1.3 Criterios de aceptación
 
@@ -50,13 +50,10 @@ Límites de WIP: Listo 4, En progreso 2 (una por integrante), En revisión 2.
 
 | Día | Trabajo |
 |---|---|
-| Lun 7 dic | Planificación (1 h). Prueba roja de HU-02 sobre el núcleo preparado en el Sprint 0. |
-| Mar 8 dic | HU-02 en verde: `Vector3d`, `Matrix4x4d` (inversa por Gauss-Jordan), `VolumeGeometry`. Lector DICOM Part 10 (Kevin). |
-| Mié 9 dic | HU-01: caso de uso `LoadSeries` (orden por normal, espaciado, validaciones). Tensor HU y ventaneo. |
-| Jue 10 dic | HU-17: seudónimo SHA-256, lista blanca de etiquetas, pruebas con archivos corruptos. Adaptadores Unity. |
-| Vie 11 dic | T-05 fantoma, CLI `inspect`, prueba de rendimiento RNF-03. Revisión cruzada de PRs. |
-| Sáb 12 dic | Abrir el proyecto en Unity 6.3, commitear `.meta`, demo en Play. Configurar licencia en GitHub. |
-| Dom 13 dic | Sprint Review y Retrospectiva. |
+| Mié 2 dic | Planificación (1 h). HU-02 con TDD: `Vector3d`, `Matrix4x4d` (inversa por Gauss-Jordan), `VolumeGeometry`. |
+| Jue 3 dic | HU-01: lector DICOM Part 10 y caso de uso `LoadSeries` (orden por normal, espaciado, validaciones). Tensor HU y ventaneo. HU-17: seudónimo SHA-256 y lista blanca de etiquetas. |
+| Vie 4 dic | Adaptadores Unity, T-05 fantoma, CLI `inspect` y `snapshot`, prueba de rendimiento RNF-03. |
+| Lun 7 dic | Revisión cruzada, Sprint Review y Retrospectiva. Pendiente: abrir el proyecto en Unity 6.3 y commitear los `.meta`. |
 
 ## 3. Incremento (lo que se entrega)
 
@@ -82,7 +79,7 @@ Límites de WIP: Listo 4, En progreso 2 (una por integrante), En revisión 2.
 | Verificación con un CT real (`CT_small.dcm` de pydicom) | Rango HU -896 .. 1167, igual al calculado con pydicom |
 | Throughput | 5 tarjetas terminadas |
 
-## 4. Sprint Review (13 de diciembre)
+## 4. Sprint Review (7 de diciembre)
 
 > Borrador preparado antes de la reunión: confirmar o corregir con lo que pase en la revisión.
 
@@ -96,13 +93,13 @@ Demostración:
 
 Cambios al Product Backlog acordados:
 
-- La persistencia en base de datos (antes E6, HU-12, HU-16, HU-18) pasa a **Could**: la versión 1.0 guarda los planes en JSON (RF-15). Ver ADR-0001.
+- La persistencia en base de datos (HU-12, HU-16, HU-18) pasa a **Could**: la versión 1.0 guarda los planes en JSON (RF-15). Ver ADR-0001.
 - Se agrega T-07 "soporte de DICOM comprimido" como **Could**.
 - Sin base de datos, guardar el estudio procesado (HU-12) y listar estudios y planes (HU-16) pasan a **Won't (v1.0)**; el plan se sigue exportando en JSON (HU-13), como pide la propuesta. También salen el actor Administrador y el caso de uso CU-08.
 
 ## 5. Sprint Retrospective
 
-> Borrador con observaciones del sprint: completar en la retrospectiva del 13 de diciembre.
+> Borrador con observaciones del sprint: completar en la retrospectiva del 7 de diciembre.
 
 | Qué funcionó | Qué no funcionó | Qué cambiamos en el Sprint 2 |
 |---|---|---|
@@ -110,7 +107,7 @@ Cambios al Product Backlog acordados:
 | El fantoma sintético evitó depender de estudios reales | Las fechas de la Iteración 1 en el documento no coincidían con el trabajo real | Actualizar el documento al cerrar cada sprint, no al final |
 | Los límites de WIP evitaron empezar historias sin terminar | La licencia de Unity para la CI no estaba lista | Configurar los secrets al inicio del Sprint 2 |
 
-## 6. Release v0.1.0 (14 de diciembre de 2026)
+## 6. Release v0.1.0 (7 de diciembre de 2026)
 
 - Merge de `dev` a `main` y etiqueta `v0.1.0`.
 - La CI publica el build de Windows como artefacto cuando la licencia está configurada.
@@ -122,8 +119,9 @@ El semestre termina el 25 de diciembre de 2026, así que no se planifica nada en
 
 | Sprint | Fechas | Épicas | Historias | Puntos |
 |---|---|---|---|---|
-| 2 | 14 - 19 dic | E2 Visualización multiplanar, E3 Renderizado volumétrico, E4 Segmentación, E6 Verificación | HU-03, HU-04, HU-05, HU-06, HU-21, HU-09, HU-10 | 34 |
-| 3 | 20 - 24 dic | E5 Realidad virtual, E6 Verificación y exportación, E3, E4 | Must: HU-07, HU-08, HU-11, HU-13. Should: HU-14, HU-15. Could: HU-19, HU-20 | 50 |
+| 2 | 8 - 11 dic | E2 Visualización de tomografías, inicio de E4 Verificación de trayectorias | HU-03, HU-04, HU-05, HU-06, HU-21, HU-09 | 29 |
+| 3 | 14 - 17 dic | E3 Realidad virtual, cierre de E4 Verificación de trayectorias | Must: HU-07, HU-08, HU-10, HU-11, HU-13. Should: HU-14, HU-15 | 34 |
 
-Release v0.2.0 el 19 de diciembre y release 1.0 el 24 de diciembre; el 23 es el último día de
-desarrollo. Se prioriza Must; lo que no se termine queda en el backlog con su estado.
+Release v0.2.0 el 11 de diciembre y release 1.0 el 17 de diciembre, último día de desarrollo.
+Se prioriza Must; lo que no se termine queda en el backlog con su estado. HU-19 y HU-20
+(Could, 21 puntos) son opcionales y se desarrollan solo si sobra tiempo.

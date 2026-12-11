@@ -12,10 +12,10 @@ Bases matemáticas (Iteración 0): https://saraqch.github.io/visor-dicom-vr/
 
 | Sprint | Épica | Estado |
 |---|---|---|
-| Sprint 0 (30 nov - 6 dic 2026) | Planificación y preparación de la infraestructura | Hecho: repositorio, núcleo con pruebas, CI/CD |
-| Sprint 1 (7 - 13 dic 2026) | E1 Gestión de estudios DICOM | Hecho: carga de series, tensor en HU, vóxel → mm, metadatos anónimos |
-| Sprint 2 (14 - 19 dic 2026) | E2 Visualización multiplanar, E3 Renderizado volumétrico, segmentación (HU-21), medir y trazar (HU-09, HU-10) | Planificado, release v0.2.0 el 19 dic |
-| Sprint 3 (20 - 24 dic 2026) | E5 Realidad virtual, alerta de colisión (HU-11), exportación JSON (HU-13); alineación E4 como Could | Planificado, release 1.0 el 24 dic |
+| Sprint 0 (30 nov - 1 dic 2026) | Planificación y preparación de la infraestructura | Hecho: repositorio, núcleo con pruebas, CI/CD |
+| Sprint 1 (2 - 7 dic 2026) | E1 Gestión de estudios DICOM | Hecho: carga de series, tensor en HU, vóxel → mm, metadatos anónimos |
+| Sprint 2 (8 - 11 dic 2026) | E2 Visualización de tomografías, inicio de E4: segmentar y medir (HU-21, HU-09) | Planificado, release v0.2.0 el 11 dic |
+| Sprint 3 (14 - 17 dic 2026) | E3 Realidad virtual, cierre de E4: trazar, alerta y exportación JSON (HU-10, HU-11, HU-13) | Planificado, release 1.0 el 17 dic |
 
 El tablero de planificación (Kanban con carriles por sprint, Definición de Listo y de Hecho) está en
 [FigJam](https://www.figma.com/board/rej0dRsxr9mGxVK76zbC9h).
