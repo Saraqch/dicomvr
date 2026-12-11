@@ -17,6 +17,7 @@ namespace DicomVR.Unity.Ui
         private UIDocument _document;
         private Theme _theme;
         private Screen _screen;
+        internal Screen CurrentScreen => _screen;
         private Label _message;
         private string _text = "Abra un estudio para comenzar.";
         private bool _isError;

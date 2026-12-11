@@ -79,6 +79,7 @@ namespace DicomVR.Unity.App
                 state.SetEntry(g.VoxelToPatient(new VoxelCoordinate(g.Rows * 0.5, g.Columns * 0.12, g.Slices * 0.5)));
                 _app.Window.Open(4);
                 yield return Shot(prefix + "6-planificacion-alerta");
+                (_app.Window.CurrentScreen as Ui.PlanningScreen)?.SaveTo(Path.Combine(_folder, "plan.json"));
                 state.SetMeasurement(null, null);
                 _app.Window.Open(5);
                 yield return Shot(prefix + "7-realidad-virtual");
