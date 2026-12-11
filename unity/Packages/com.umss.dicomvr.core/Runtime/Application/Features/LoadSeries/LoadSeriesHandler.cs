@@ -11,7 +11,7 @@ using DicomVR.Core.Domain.Volume;
 namespace DicomVR.Core.Application.Features.LoadSeries
 {
     /// <summary>
-    /// Use case "Cargar estudio DICOM" (CU-01, HU-01, HU-02, HU-17): reads every file of the source,
+    /// Loads a DICOM study (HU-01, HU-02, HU-17): reads every file of the source,
     /// keeps one CT series, sorts it along the slice normal and builds the HU tensor and its geometry.
     /// </summary>
     public sealed class LoadSeriesHandler
