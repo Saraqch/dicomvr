@@ -1,0 +1,7 @@
+{
+  "name": "DicomVR.Unity.Editor",
+  "rootNamespace": "DicomVR.Unity.Editor",
+  "references": [ "DicomVR.Unity", "Unity.XR.Management", "Unity.XR.Management.Editor", "Unity.XR.OpenXR" ],
+  "includePlatforms": [ "Editor" ],
+  "autoReferenced": true
+}

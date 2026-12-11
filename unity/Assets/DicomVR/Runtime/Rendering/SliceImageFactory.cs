@@ -1,44 +1,35 @@
 using DicomVR.Core.Domain.Imaging;
-using DicomVR.Core.Domain.Volume;
 using UnityEngine;
 
 namespace DicomVR.Unity.Rendering
 {
     /// <summary>
-    /// Builds a windowed grey image of one axial slice. Unity textures grow upwards while image rows grow
-    /// downwards, so row i is written to texture line H − 1 − i (a window-viewport flip, topic 3.10).
+    /// Builds a windowed grey image of one slice. Unity textures grow upwards while image rows grow
+    /// downwards, so row y is written to texture line H − 1 − y.
     /// </summary>
     public static class SliceImageFactory
     {
-        public static Color32[] AxialPixels(HounsfieldVolume volume, int slice, WindowLevel window)
+        /// <param name="mask">Voxels with HU in this range are painted red.</param>
+        public static void Fill(
+            Texture2D target, short[] hounsfield, Color32[] buffer, WindowLevel window, (int Min, int Max)? mask)
         {
-            var g = volume.Geometry;
-            var pixels = new Color32[g.Columns * g.Rows];
-            for (var i = 0; i < g.Rows; i++)
+            int w = target.width, h = target.height;
+            for (var y = 0; y < h; y++)
             {
-                var line = (g.Rows - 1 - i) * g.Columns;
-                for (var j = 0; j < g.Columns; j++)
+                var line = (h - 1 - y) * w;
+                for (var x = 0; x < w; x++)
                 {
-                    var grey = window.ToGrey(volume[i, j, slice]);
-                    pixels[line + j] = new Color32(grey, grey, grey, 255);
+                    var hu = hounsfield[y * w + x];
+                    var grey = window.ToGrey(hu);
+                    var selected = mask.HasValue && hu >= mask.Value.Min && hu <= mask.Value.Max;
+                    buffer[line + x] = selected
+                        ? new Color32((byte)(140 + grey * 115 / 255), (byte)(grey / 3), (byte)(grey / 3), 255)
+                        : new Color32(grey, grey, grey, 255);
                 }
             }
 
-            return pixels;
-        }
-
-        public static void Fill(Texture2D target, HounsfieldVolume volume, int slice, WindowLevel window)
-        {
-            target.SetPixels32(AxialPixels(volume, slice, window));
+            target.SetPixels32(buffer);
             target.Apply(false);
         }
-
-        public static Texture2D CreateTarget(HounsfieldVolume volume) =>
-            new Texture2D(volume.Geometry.Columns, volume.Geometry.Rows, TextureFormat.RGBA32, false)
-            {
-                name = "DicomVR axial slice",
-                filterMode = FilterMode.Point,
-                wrapMode = TextureWrapMode.Clamp,
-            };
     }
 }

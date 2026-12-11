@@ -33,7 +33,6 @@ Las tareas de infraestructura (T-02 repositorio y convenciones de commits, T-03 
 
 ### 1.3 Criterios de aceptación
 
-Escritos en Gherkin en [docs/bdd/E1-gestion-de-estudios.feature](../bdd/E1-gestion-de-estudios.feature).
 Cada escenario tiene una prueba NUnit con el mismo nombre.
 
 ### 1.4 Definición de Hecho

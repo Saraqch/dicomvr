@@ -36,7 +36,7 @@ Es una aplicación de escritorio: no hay servidor ni base de datos.
 | Parte del monorepo | Papel | Carpeta |
 |---|---|---|
 | Frontend | Interfaz de escritorio y VR en Unity: paneles, vistas de cortes, volumen 3D, controles OpenXR | `unity/Assets/DicomVR/` |
-| Backend (núcleo) | Lógica en C# puro: dominio matemático, casos de uso y lector DICOM, sin Unity | `unity/Packages/com.umss.dicomvr.core/` |
+| Backend (núcleo) | Lógica en C# puro: dominio matemático, funciones y lector DICOM, sin Unity | `unity/Packages/com.umss.dicomvr.core/` |
 | Herramientas | Proyectos .NET gemelos para pruebas rápidas y CLI | `dotnet/` |
 | Persistencia | Archivos JSON del plan quirúrgico en una carpeta local (Sprint 3) | sin base de datos |
 
@@ -48,7 +48,7 @@ dicomvr/
 ├── unity/                                  proyecto Unity 6.3 LTS
 │   ├── Packages/com.umss.dicomvr.core/     núcleo sin Unity (paquete UPM embebido)
 │   │   ├── Runtime/Domain/                 vectores, matrices 4x4, geometría vóxel-mm, tensor HU, ventaneo
-│   │   ├── Runtime/Application/            puertos y casos de uso (Features/LoadSeries, ...)
+│   │   ├── Runtime/Application/            puertos y funciones (Features/LoadSeries, ...)
 │   │   ├── Runtime/Dicom/                  adaptador: lector y escritor DICOM Part 10, carpeta
 │   │   └── Tests/Editor/                   pruebas NUnit (se ejecutan en Unity y con dotnet)
 │   └── Assets/DicomVR/                     adaptadores Unity: textura 3D, imagen de corte, demo

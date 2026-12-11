@@ -4,12 +4,16 @@
   "references": [
     "DicomVR.Core.Domain",
     "DicomVR.Core.Application",
-    "DicomVR.Core.Dicom"
+    "DicomVR.Core.Dicom",
+    "Unity.XR.Management"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
   "overrideReferences": false,
   "autoReferenced": true,
+  "versionDefines": [
+    { "name": "com.unity.xr.management", "expression": "4.0.0", "define": "DICOMVR_XR" }
+  ],
   "noEngineReferences": false
 }

@@ -27,7 +27,7 @@ junto con dos alternativas.
 
 ## Decisión
 
-1. **Hexagonal ligera (puertos y adaptadores).** El dominio y los casos de uso
+1. **Hexagonal ligera (puertos y adaptadores).** El dominio y los funciones
    son C# puro (`noEngineReferences: true`, .NET Standard 2.1, C# 9). Unity, el
    sistema de archivos y el formato DICOM son adaptadores que implementan
    puertos (interfaces) definidos por la aplicación.
@@ -69,7 +69,7 @@ la compilación falla en ambos lados.
 8. **Frontend y backend dentro de la misma aplicación.** El "frontend" es la
    capa Unity (`unity/Assets/DicomVR/`: paneles, vistas y controles VR) y el
    "backend" es el núcleo C# puro. Se comunican por llamadas en proceso a los
-   casos de uso, no por red.
+   funciones, no por red.
 
 ## Estructura
 
