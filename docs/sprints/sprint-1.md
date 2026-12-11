@@ -119,8 +119,8 @@ El semestre termina el 25 de diciembre de 2026, así que no se planifica nada en
 
 | Sprint | Fechas | Épicas | Historias | Puntos |
 |---|---|---|---|---|
-| 2 | 8 - 11 dic | E2 Visualización de tomografías, inicio de E4 Verificación de trayectorias | HU-03, HU-04, HU-05, HU-06, HU-21, HU-09 | 29 |
-| 3 | 14 - 17 dic | E3 Realidad virtual, cierre de E4 Verificación de trayectorias | Must: HU-07, HU-08, HU-10, HU-11, HU-13. Should: HU-14, HU-15 | 34 |
+| 2 | 8 - 11 dic | E2 Visualización de tomografías | HU-03, HU-04, HU-05, HU-06, HU-14, HU-21 | 31 |
+| 3 | 14 - 17 dic | E3 Realidad virtual y E4 Verificación de trayectorias | Must: HU-07, HU-08, HU-09, HU-10, HU-11, HU-13. Should: HU-15 | 32 |
 
 Release v0.2.0 el 11 de diciembre y release 1.0 el 17 de diciembre, último día de desarrollo.
 Se prioriza Must; lo que no se termine queda en el backlog con su estado. HU-19 y HU-20
